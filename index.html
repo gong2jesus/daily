@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="description" content="每日靈修：為香港人送上聖經嘅甘甜">
+<title>每日靈修</title>
+<style>
+  :root { color-scheme: light only; }
+  * { box-sizing: border-box; }
+  html { background:#FFF4F0; }
+  body {
+    margin:0; background:#FFF4F0; color:#434343;
+    font-family:-apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    line-height:1.75; -webkit-text-size-adjust:100%;
+  }
+  main { max-width:680px; margin:0 auto; padding:28px 18px 48px; }
+  .dialogue { display:flex; align-items:center; margin:4px 2px 26px; }
+  .avatar {
+    width:60px; height:60px; flex:0 0 60px; border-radius:50%; object-fit:cover;
+    border:2px solid #ffffff; box-shadow:0 2px 10px rgba(189,57,0,.16); background:#FFB08F;
+  }
+  .bubble {
+    position:relative; margin-left:14px; background:#ffffff; color:#BD3900;
+    border:1px solid #FFB08F; border-radius:18px; padding:9px 15px;
+    font-weight:700; font-size:17px; line-height:1.45;
+  }
+  .bubble:before {
+    content:""; position:absolute; left:-7px; top:50%; width:12px; height:12px;
+    background:#ffffff; border-left:1px solid #FFB08F; border-bottom:1px solid #FFB08F;
+    transform:translateY(-50%) rotate(45deg);
+  }
+  .kicker { color:#BD3900; font-weight:800; letter-spacing:.14em; font-size:14px; margin:0 2px 4px; }
+  .date { color:#8a6a5c; margin:0 2px 18px; font-size:15px; }
+  article { background:#ffffff; border:1px solid #ffe0d2; border-radius:24px; padding:28px 24px 30px; box-shadow:0 8px 28px rgba(189,57,0,.07); }
+  h1 {
+    margin:0 0 22px; color:#BD3900; font-size:32px; line-height:1.35;
+    font-family:"Songti TC", "PMingLiU", "MingLiU", serif; font-weight:700;
+  }
+  h2 { margin:30px 0 10px; color:#BD3900; font-size:19px; line-height:1.4; }
+  p { margin:0 0 16px; font-size:17px; }
+  .scripture {
+    background:#FFF4F0; border-left:4px solid #FF8957; border-radius:0 14px 14px 0;
+    padding:16px 18px; margin:0 0 24px; font-size:17px;
+  }
+  ol { margin:0; padding-left:1.45em; font-size:17px; }
+  li { margin:0 0 9px; padding-left:2px; }
+  .prayer { background:#FFF4F0; border-radius:16px; padding:16px 18px; margin-bottom:0; }
+  @media (max-width:420px) {
+    main { padding:22px 14px 40px; }
+    article { padding:24px 19px 27px; border-radius:20px; }
+    h1 { font-size:29px; }
+    .bubble { font-size:16px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dialogue">
+    <img class="avatar" src="ahdon.png" alt="阿Don" width="60" height="60">
+    <div class="bubble">為香港人送上聖經嘅甘甜</div>
+  </div>
+
+  <p class="kicker">今日靈修</p>
+  <p class="date" id="dateLabel">2026年12月11日 · 星期五</p>
+
+  <article aria-live="polite">
+    <h1 id="title">《耶穌使人合一》</h1>
+
+    <h2>經文</h2>
+    <p class="scripture" id="scripture">「我不但為這些人祈求，也為那些因他們的話信我的人祈求，使他們都合而為一。正如你父在我裏面，我在你裏面，使他們也在我們裏面，叫世人可以信你差了我來。」——約翰福音17章20至21節</p>
+
+    <h2>靈修文章</h2>
+    <p id="article">將臨期係等候耶穌嚟到嘅日子，而耶穌喺受難之前，特別為信徒祈求合一。合一唔係要求所有人意見完全一樣，亦唔係要掩蓋分歧、假裝冇事；合一係即使背景、性格同看法唔同，我哋仍然同屬基督，願意彼此聆聽、互相尊重。喺忙碌又充滿壓力嘅生活入面，人好容易因為疲倦而說話急咗，因為立場唔同而心生距離。但耶穌嘅祈禱提醒我哋，祂唔單止拯救我哋個人，亦將我哋連成一個群體。當我哋以愛待人、願意復和，世人就可以從我哋身上，看見福音嘅真實。今日，不妨先由一句溫柔嘅問候、一次耐心聆聽開始，讓基督嘅合一喺日常關係裏面慢慢呈現。</p>
+
+    <h2>反思</h2>
+    <ol id="questions">
+          <li>最近有邊段關係或分歧，令你感到難以合一？</li>
+          <li>你可以怎樣在堅持信念的同時，仍然以愛聆聽對方？</li>
+          <li>今日你可以向邊一位弟兄姊妹表達關心或復和？</li>
+    </ol>
+
+    <h2>祈禱</h2>
+    <p class="prayer" id="prayer">主耶穌，謝謝祢為我祈求合一。求祢在壓力之中安靜我的心，教我以祢的愛待人，成為帶來和好的器皿。阿們。</p>
+  </article>
+</main>
+<script>
+(function () {
+  "use strict";
+  var ENTRIES = {
+  "2026-12-11": {
+    "dateLabel": "2026年12月11日 · 星期五",
+    "title": "耶穌使人合一",
+    "scripture": "「我不但為這些人祈求，也為那些因他們的話信我的人祈求，使他們都合而為一。正如你父在我裏面，我在你裏面，使他們也在我們裏面，叫世人可以信你差了我來。」——約翰福音17章20至21節",
+    "article": "將臨期係等候耶穌嚟到嘅日子，而耶穌喺受難之前，特別為信徒祈求合一。合一唔係要求所有人意見完全一樣，亦唔係要掩蓋分歧、假裝冇事；合一係即使背景、性格同看法唔同，我哋仍然同屬基督，願意彼此聆聽、互相尊重。喺忙碌又充滿壓力嘅生活入面，人好容易因為疲倦而說話急咗，因為立場唔同而心生距離。但耶穌嘅祈禱提醒我哋，祂唔單止拯救我哋個人，亦將我哋連成一個群體。當我哋以愛待人、願意復和，世人就可以從我哋身上，看見福音嘅真實。今日，不妨先由一句溫柔嘅問候、一次耐心聆聽開始，讓基督嘅合一喺日常關係裏面慢慢呈現。",
+    "questions": [
+      "最近有邊段關係或分歧，令你感到難以合一？",
+      "你可以怎樣在堅持信念的同時，仍然以愛聆聽對方？",
+      "今日你可以向邊一位弟兄姊妹表達關心或復和？"
+    ],
+    "prayer": "主耶穌，謝謝祢為我祈求合一。求祢在壓力之中安靜我的心，教我以祢的愛待人，成為帶來和好的器皿。阿們。"
+  },
+  "2026-12-12": {
+    "dateLabel": "2026年12月12日 · 星期六",
+    "title": "等候，天會亮",
+    "scripture": "「我等候耶和華，我的心等候；我也仰望他的話。我的心等候主，勝於守夜的等候天亮，勝於守夜的等候天亮。」——詩篇130篇5至6節",
+    "article": "等候最難嘅地方，係你唔知仲要等幾耐。等一個回覆、等身體好返、等生活穩定少少，日子好似停咗喺度，心卻一直繃緊。詩人冇假裝自己好有信心，佢只係老實講：我等候，我仰望。原來等候唔係乜都唔做，而係喺未見到答案之前，仍然將心放喺上帝嘅話上面。守夜嘅人知道，黑夜唔會永遠停留；天亮未到，唔代表天唔會亮。將臨期提醒我哋，耶穌嚟到世界之前，人等咗好耐；今日我哋等候嘅事，或者仍然未有結果，但上帝冇缺席。喺呢段未明朗嘅日子，願你唔使逼自己即刻堅強，只需要一日一日，將心交返俾嗰位守約嘅主。",
+    "questions": [
+      "你而家最難等候嘅係甚麼？",
+      "上帝邊一句話，可以成為你今日嘅依靠？",
+      "你可以點樣喺等候中照顧自己同身邊人？"
+    ],
+    "prayer": "主啊，等候令我疲倦，求你扶住我嘅心。讓我喺未見天亮之前，仍然相信你嘅話。阿們。"
+  },
+  "2026-12-13": {
+    "dateLabel": "2026年12月13日 · 星期日",
+    "title": "喜樂，唔使等一切順利",
+    "scripture": "「我心尊主為大；我靈以上帝我的救主為樂。」——路加福音1章46至47節",
+    "article": "馬利亞唱出呢句說話嘅時候，生活並唔容易，前路亦充滿未知。佢嘅喜樂唔係因為所有問題已經解決，而係因為佢知道，上帝顧念佢，亦正在成就祂嘅應許。香港人好容易將喜樂押後：等忙完先休息，等環境好啲先開心，等一切穩定先感恩。但聖經嘅喜樂唔係獎品，唔使等人生合格先可以領取。喜樂係喺未完全明白之前，仍然記得上帝係救主；係喺壓力之中，仍然發現恩典細細聲咁存在。今日不妨留意一件微小而真實嘅好事：一句問候、一餐熱飯、一個平安返到屋企嘅晚上。喜樂未必好大聲，但可以好真。",
+    "questions": [
+      "你最近將喜樂押後到幾時？",
+      "今日有邊件小事值得你感謝上帝？",
+      "你可以同邊個分享一份簡單嘅喜樂？"
+    ],
+    "prayer": "主啊，求你開我嘅眼，喺平凡日子裏看見你嘅恩典。讓我嘅心因你而喜樂。阿們。"
+  },
+  "2026-12-14": {
+    "dateLabel": "2026年12月14日 · 星期一",
+    "title": "忙碌之中，仍有平安",
+    "scripture": "「我留下平安給你們，我把我的平安賜給你們。我所賜給你們的，不像世人所賜的。你們心裏不要憂愁，也不要膽怯。」——約翰福音14章27節",
+    "article": "星期一嘅香港，好似未瞓醒就要開始追趕。訊息未覆、工作未完、生活開支又一筆一筆咁嚟，心好容易被憂慮推住走。耶穌所賜嘅平安，唔係要我哋假裝冇壓力，亦唔係保證所有事情即刻順利。呢份平安係知道，即使環境未變，我哋唔係孤單面對；主仍然同我哋一齊行。平安唔一定令心跳即刻慢落嚟，但可以令我哋唔再被恐懼牽住走。今日開始工作之前，停一停，深呼吸，將最掛心嘅一件事交俾主。唔使一次過解決成個星期，先行好今日呢一步。主嘅平安，會喺忙碌之中守住你嘅心。",
+    "questions": [
+      "今日邊件事最令你憂愁？",
+      "你通常用咩方法令自己平靜落嚟？",
+      "你可以將邊件重擔交俾主，唔再獨自承擔？"
+    ],
+    "prayer": "主耶穌，求你將平安放喺我心裏。喺忙碌同壓力之中，教我信靠你，一步一步行。阿們。"
+  },
+  "2026-12-15": {
+    "dateLabel": "2026年12月15日 · 星期二",
+    "title": "愛，先嚟到我哋中間",
+    "scripture": "「上帝差他獨一的兒子到世上來，使我們藉著他得生命；由此，上帝對我們的愛就顯明了。不是我們愛上帝，而是上帝愛我們，差他的兒子為我們的罪作了贖罪祭；這就是愛。」——約翰一書4章9至10節",
+    "article": "好多時候，我哋以為要表現得夠好，先值得被愛；要成功啲、堅強啲、少啲出錯，先唔會令人失望。但聖經講嘅愛，次序啱啱相反：唔係我哋先愛上帝，而係上帝先愛我哋。耶穌嚟到世界，唔係等我哋準備好先出現；佢嚟到破碎、疲倦、唔完美嘅人中間。將臨期唔只係等一個節日，而係再次記得，愛已經主動走近我哋。今日如果你覺得自己唔夠好，請記得，你嘅價值唔係由表現決定。領受咗呢份愛之後，我哋亦可以慢慢學識，用溫柔對待自己同身邊嘅人。",
+    "questions": [
+      "你幾時最容易覺得自己唔值得被愛？",
+      "上帝先愛你，呢句話今日點樣安慰你？",
+      "你可以點樣向一個人表達一份不求回報嘅愛？"
+    ],
+    "prayer": "天父，多謝你先愛我。求你醫治我心裏嘅自責，讓我安穩咁住喺你嘅愛裏面。阿們。"
+  },
+  "2026-12-16": {
+    "dateLabel": "2026年12月16日 · 星期三",
+    "title": "你冇被忘記",
+    "scripture": "「婦人焉能忘記她吃奶的嬰孩，不憐憫她所生的兒子？即或有忘記的，我卻不忘記你。看哪，我將你銘刻在我掌上，你的城牆常在我眼前。」——以賽亞書49章15至16節",
+    "article": "喺人來人往嘅城市入面，好容易覺得自己好渺小。努力咗好耐，冇人留意；捱得好辛苦，又唔知可以同邊個講。久而久之，心裏會浮起一句說話：係咪連上帝都忘記咗我？以賽亞書嘅應許好溫柔：上帝話，我卻不忘記你。祂唔係偶然記得你，而係將你銘刻喺掌上。呢個畫面話俾我哋知，你唔係名單上一個可有可無嘅名字，你係被主親自記掛嘅人。將臨期等候嘅，唔係一位遙遠嘅神，而係一位走近我哋、記得我哋嘅主。今日，無論你身處邊度，願呢句話成為你心裏一點甜：你冇被忘記。",
+    "questions": [
+      "你最近喺邊方面覺得自己被忽略？",
+      "「我卻不忘記你」呢句話，今日點樣觸動你？",
+      "你可以點樣記掛一個容易被忽略嘅人？"
+    ],
+    "prayer": "主啊，多謝你冇忘記我。當我覺得孤單同渺小，求你提醒我，我一直喺你眼中。阿們。"
+  },
+  "2026-12-17": {
+    "dateLabel": "2026年12月17日 · 星期四",
+    "title": "為主預備一條路",
+    "scripture": "「在曠野有聲音呼喊著：預備主的道，修直他的路。」——馬可福音1章3節",
+    "article": "預備聖誕，我哋好容易忙住買禮物、約聚會、安排節目，但心裏面可能仍然塞滿雜亂同疲倦。施洗約翰呼喊人預備主嘅道，唔係要我哋做多啲，而係要我哋騰出空間，俾耶穌進入生命。修直條路，可能係放低一個怨恨，承認一個錯誤，停低唔再用忙碌逃避自己，或者重新打開聖經，俾上帝嘅話同我哋講嘢。將臨期嘅預備，唔係將生活佈置到完美，而係將心慢慢轉向主。今日，試下清理一個細小嘅角落：少睇一陣手機，安靜五分鐘，或者向一個人講一句真誠嘅說話。主願意走近，願我哋為祂留一條路。",
+    "questions": [
+      "你心裏有咩雜亂，阻住你親近主？",
+      "你需要放低邊一樣嘢，先可以騰出空間？",
+      "今日你可以做邊件小事，預備自己迎接耶穌？"
+    ],
+    "prayer": "主啊，求你清理我嘅心，修直我裏面彎曲嘅地方。讓我唔只忙住過節，而係真心迎接你。阿們。"
+  },
+  "2026-12-18": {
+    "dateLabel": "2026年12月18日 · 星期五",
+    "title": "以馬內利，上帝與我們同在",
+    "scripture": "「必有童女懷孕生子；人要稱他的名為以馬內利。」（以馬內利翻出來就是「上帝與我們同在」。）——馬太福音1章23節",
+    "article": "「以馬內利」係聖誕最甜嘅一個名字：上帝與我們同在。唔係上帝喺遠處望住我哋捱，而係祂親自嚟到人間，進入我哋嘅眼淚、疲倦同盼望裏面。香港人每日面對好多壓力，有時最需要嘅唔係即刻有答案，而係知道自己唔係一個人。耶穌嘅降生話俾我哋知，上帝冇避開呢個世界嘅破碎，祂選擇同我哋一齊。今日，無論你返工、照顧家人，定係一個人靜靜咁行，願你記得：主與你同在。呢份同在唔一定改變所有環境，但會改變我哋面對環境嘅心。因為有祂同行，黑夜裏仍然有光。",
+    "questions": [
+      "你而家最需要主同在嘅地方係邊度？",
+      "「上帝與我們同在」點樣改變你今日嘅心情？",
+      "你可以點樣陪伴一個感到孤單嘅人？"
+    ],
+    "prayer": "以馬內利嘅主，多謝你與我同在。求你喺我疲倦同不安嘅時候，俾我感受到你嘅陪伴。阿們。"
+  }
+};
+  var DEFAULT_KEY = "2026-12-11";
+  var LAST_KEY = "2026-12-18";
+  var currentKey = DEFAULT_KEY;
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function hongKongKey(now) {
+    try {
+      var parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Hong_Kong", year: "numeric", month: "2-digit", day: "2-digit"
+      }).formatToParts(now);
+      var y = "", m = "", d = "", i;
+      for (i = 0; i < parts.length; i++) {
+        if (parts[i].type === "year") y = parts[i].value;
+        if (parts[i].type === "month") m = parts[i].value;
+        if (parts[i].type === "day") d = parts[i].value;
+      }
+      if (y && m && d) return y + "-" + m + "-" + d;
+    } catch (e) {}
+    var hk = new Date(now.getTime() + 8 * 60 * 60 * 1000);
+    return hk.getUTCFullYear() + "-" + pad(hk.getUTCMonth() + 1) + "-" + pad(hk.getUTCDate());
+  }
+
+  function entryComplete(entry) {
+    return !!(entry && entry.dateLabel && entry.title && entry.scripture &&
+      entry.article && entry.questions && entry.questions.length === 3 && entry.prayer);
+  }
+
+  function renderForToday() {
+    try {
+      var key = hongKongKey(new Date());
+      if (key < DEFAULT_KEY) key = DEFAULT_KEY;
+      if (key > LAST_KEY) key = LAST_KEY;
+      if (key === currentKey) return;
+      var entry = ENTRIES[key];
+      if (!entryComplete(entry)) return;
+
+      var dateEl = document.getElementById("dateLabel");
+      var titleEl = document.getElementById("title");
+      var scriptureEl = document.getElementById("scripture");
+      var articleEl = document.getElementById("article");
+      var questionsEl = document.getElementById("questions");
+      var prayerEl = document.getElementById("prayer");
+      if (!dateEl || !titleEl || !scriptureEl || !articleEl || !questionsEl || !prayerEl) return;
+
+      var list = document.createElement("ol");
+      list.id = "questions";
+      for (var i = 0; i < entry.questions.length; i++) {
+        var li = document.createElement("li");
+        li.textContent = entry.questions[i];
+        list.appendChild(li);
+      }
+      if (list.childNodes.length !== 3) return;
+
+      dateEl.textContent = entry.dateLabel;
+      titleEl.textContent = "《" + entry.title + "》";
+      scriptureEl.textContent = entry.scripture;
+      articleEl.textContent = entry.article;
+      questionsEl.parentNode.replaceChild(list, questionsEl);
+      prayerEl.textContent = entry.prayer;
+      currentKey = key;
+    } catch (e) {
+      /* Keep the static/default entry visible on any failure. */
+    }
+  }
+
+  function scheduleMidnight() {
+    try {
+      var now = new Date();
+      var hkNow = new Date(now.getTime() + 8 * 60 * 60 * 1000);
+      var next = Date.UTC(hkNow.getUTCFullYear(), hkNow.getUTCMonth(), hkNow.getUTCDate() + 1, 0, 0, 5) - 8 * 60 * 60 * 1000;
+      var delay = next - now.getTime();
+      if (delay < 1000) delay = 1000;
+      if (delay > 2147483647) delay = 2147483647;
+      window.setTimeout(function () { renderForToday(); scheduleMidnight(); }, delay);
+    } catch (e) {}
+  }
+
+  renderForToday();
+  scheduleMidnight();
+  window.setInterval(renderForToday, 60000);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) renderForToday();
+  });
+})();
+</script>
+</body>
+</html>
